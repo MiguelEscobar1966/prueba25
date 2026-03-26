@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicio Técnico</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #141E30, #243B55);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #243B55;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #25D366;
+    box-shadow: 0 0 8px rgba(37,211,102,0.3);
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.03);
+    background: #1ebe5d;
+}
+
+button:disabled {
+    background: #9e9e9e;
+    cursor: not-allowed;
+}
+
+.success-message {
+    margin-top: 15px;
+    text-align: center;
+    color: green;
+    font-weight: bold;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2>Solicitar Servicio Técnico</h2>
+
+    <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" id="nombre">
+    </div>
+
+    <div class="form-group">
+        <label>Dirección</label>
+        <input type="text" id="direccion">
+    </div>
+
+    <div class="form-group">
+        <label>Teléfono (Ej: 1123456789)</label>
+        <input type="tel" id="telefono">
+    </div>
+
+    <button id="btnEnviar" onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+
+    <div class="success-message" id="mensajeExito">
+        ✔ Solicitud preparada correctamente
+    </div>
+</div>
+
+<script>
+function validarTelefono(telefono) {
+    var regex = /^[0-9]{10}$/; 
+    return regex.test(telefono);
+}
+
+function enviarWhatsApp() {
+    var nombre = document.getElementById("nombre");
+    var direccion = document.getElementById("direccion");
+    var telefono = document.getElementById("telefono");
+    var boton = document.getElementById("btnEnviar");
+    var mensajeExito = document.getElementById("mensajeExito");
+
+    if(nombre.value === "" || direccion.value === "" || telefono.value === "") {
+        alert("Por favor complete todos los campos.");
+        return;
+    }
+
+    if(!validarTelefono(telefono.value)) {
+        alert("Ingrese un teléfono válido de 10 números (sin 0 ni 15).");
+        return;
+    }
+
+    boton.disabled = true;
+    boton.innerText = "Enviando...";
+
+    var mensaje = "Hola, quiero solicitar servicio técnico:%0A%0A" +
+                  "Nombre: " + nombre.value + "%0A" +
+                  "Dirección: " + direccion.value + "%0A" +
+                  "Teléfono: " + telefono.value;
+
+    var url = "https://wa.me/5491128509939?text=" + mensaje;
+
+    window.open(url, "_blank");
+
+    // Limpiar campos
+    nombre.value = "";
+    direccion.value = "";
+    telefono.value = "";
+
+    // Mostrar mensaje éxito
+    mensajeExito.style.display = "block";
+
+    setTimeout(function() {
+        boton.disabled = false;
+        boton.innerText = "Enviar por WhatsApp";
+        mensajeExito.style.display = "none";
+    }, 3000);
+}
+</script>
+
+</body>
+</html>

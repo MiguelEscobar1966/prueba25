@@ -1,0 +1,54 @@
+
+// VARIABLES
+
+$primary-color: #4a6cf7;
+$dark-color: #212529;
+$light-color: #f8f9fa;
+
+
+// HERO
+
+.hero{
+
+height: 60vh;
+background: $primary-color;
+
+h1{
+font-weight: bold;
+}
+
+p{
+font-size: 1.2rem;
+}
+
+}
+
+
+// SERVICIOS
+
+.servicios{
+
+.card{
+
+transition: transform .3s;
+
+&:hover{
+transform: scale(1.05);
+}
+
+}
+
+}
+
+
+// FOOTER
+
+.footer{
+
+background: $dark-color;
+
+p{
+margin:0;
+}
+
+}

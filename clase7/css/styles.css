@@ -1,0 +1,28 @@
+.hero {
+height: 60vh;
+background: #4a6cf7;
+}
+
+.hero h1 {
+font-weight: bold;
+}
+
+.hero p {
+font-size: 1.2rem;
+}
+
+.servicios .card {
+transition: transform .3s;
+}
+
+.servicios .card:hover {
+transform: scale(1.05);
+}
+
+.footer {
+background: #212529;
+}
+
+.footer p {
+margin: 0;
+}
